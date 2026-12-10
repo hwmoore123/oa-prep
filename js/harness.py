@@ -1,5 +1,5 @@
 """Runs one test case. Shared by the browser (Pyodide) and scripts/build.mjs."""
-import contextlib, io, json, sys, traceback
+import ast, contextlib, io, json, sys, traceback
 
 FILE = "solution.py"
 
@@ -19,6 +19,32 @@ def _load(code, name="solution"):
     return ns
 
 
+def _check_banned(code, banned):
+    """Reject built-in shortcuts. `self.x` is allowed, so methods can share a banned name."""
+    for node in ast.walk(ast.parse(code, FILE)):
+        names = []
+        if isinstance(node, ast.Import):
+            names = [a.name.split(".")[0] for a in node.names]
+        elif isinstance(node, ast.ImportFrom):
+            names = [(node.module or "").split(".")[0]] + [a.name for a in node.names]
+        elif isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
+            names = [node.id]
+        elif isinstance(node, ast.Attribute) and isinstance(node.ctx, ast.Load):
+            if not (isinstance(node.value, ast.Name) and node.value.id == "self"):
+                names = [node.attr]
+        elif isinstance(node, (ast.Dict, ast.DictComp)):
+            names = ["dict"]
+        elif isinstance(node, (ast.Set, ast.SetComp)):
+            names = ["set"]
+        for name in names:
+            if name in banned:
+                raise NotAllowed(f"Write this one without `{name}` (line {node.lineno}).")
+
+
+class NotAllowed(Exception):
+    pass
+
+
 def _find(ns, entry):
     if entry in ns:
         return ns[entry]
@@ -34,6 +60,8 @@ def run_case(mode, entry, code, case_json):
     res = {}
     old_stdin = sys.stdin
     try:
+        if case.get("banned"):
+            _check_banned(code, case["banned"])
         with contextlib.redirect_stdout(out):
             if mode == "stdin":
                 sys.stdin = io.TextIOWrapper(io.BytesIO(case["stdin"].encode()), encoding="utf-8")

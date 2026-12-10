@@ -1,0 +1,29 @@
+{
+ "title": "Binary search tree",
+ "level": "Medium",
+ "topics": [
+  "Trees"
+ ],
+ "mode": "class",
+ "entry": "BST",
+ "languages": [
+  "python"
+ ],
+ "banned": [
+  "heapq",
+  "bisect",
+  "sorted",
+  "sort"
+ ],
+ "starter": {
+  "python": "class BST:\n    def __init__(self):\n        pass\n\n    def insert(self, key):\n        pass\n\n    def find(self, key):\n        pass\n\n    def successor(self, key):\n        pass\n\n    def delete(self, key):\n        pass\n\n    def keys(self):\n        pass\n"
+ },
+ "tests": [
+  {"ops": ["BST", "insert", "insert", "insert", "keys", "find", "successor", "successor"], "args": [[], [5], [2], [8], [], [2], [5], [8]], "expected": [null, null, null, null, [2, 5, 8], true, 8, null]},
+  {"ops": ["BST", "insert", "insert", "insert", "insert", "insert", "delete", "keys", "delete", "keys"], "args": [[], [5], [2], [8], [6], [9], [5], [], [2], []], "expected": [null, null, null, null, null, null, null, [2, 6, 8, 9], null, [6, 8, 9]]},
+  {"ops": ["BST", "insert", "delete", "keys", "find", "delete"], "args": [[], [3], [3], [], [3], [3]], "expected": [null, null, null, [], false, null], "hidden": true},
+  {"ops": ["BST", "insert", "insert", "insert", "insert", "insert", "delete", "keys", "delete", "keys", "successor"], "args": [[], [5], [3], [9], [7], [6], [9], [], [5], [], [4]], "expected": [null, null, null, null, null, null, null, [3, 5, 6, 7], null, [3, 6, 7], 6], "hidden": true},
+  {"ops": ["BST", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "successor", "find", "insert", "insert", "find", "find", "insert", "successor", "insert", "insert", "delete", "keys", "delete", "delete", "delete", "successor", "insert", "find", "keys", "find", "delete", "delete", "insert", "delete", "insert", "insert", "find", "keys", "keys", "insert", "keys", "successor", "insert", "keys", "find", "delete", "insert", "delete", "delete", "find", "insert", "delete", "delete", "successor", "successor", "insert", "find", "delete", "insert", "delete"], "args": [[], [14], [7], [6], [12], [10], [2], [16], [5], [9], [6], [0], [17], [1], [16], [20], [18], [4], [8], [4], [], [12], [9], [20], [3], [13], [4], [], [20], [1], [14], [20], [14], [7], [20], [19], [], [], [17], [], [10], [20], [], [8], [20], [1], [9], [7], [19], [4], [0], [11], [16], [20], [10], [11], [8], [1], [12]], "expected": [null, null, null, null, null, null, null, null, null, 10, true, null, null, false, true, null, 20, null, null, null, [0, 2, 5, 6, 7, 8, 10, 12, 14, 16, 17, 20], null, null, null, 5, null, false, [0, 2, 5, 6, 7, 8, 10, 13, 14, 16, 17], false, null, null, null, null, null, null, false, [0, 2, 5, 6, 7, 8, 10, 13, 16, 17, 20], [0, 2, 5, 6, 7, 8, 10, 13, 16, 17, 20], null, [0, 2, 5, 6, 7, 8, 10, 13, 16, 17, 20], 13, null, [0, 2, 5, 6, 7, 8, 10, 13, 16, 17, 20], true, null, null, null, null, false, null, null, null, 17, null, null, false, null, null, null], "hidden": true},
+  {"ops": ["BST", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "find", "insert", "find", "keys", "successor", "insert", "find", "find", "insert", "delete", "find", "insert", "insert", "keys", "successor", "insert", "insert", "find", "keys", "insert", "delete", "keys", "delete", "find", "insert", "keys", "find", "keys", "find", "insert", "insert", "insert", "successor", "delete", "insert", "insert", "delete", "keys", "insert", "successor", "insert", "find", "keys", "successor", "insert", "insert", "keys", "insert", "find", "insert"], "args": [[], [15], [8], [4], [18], [19], [1], [13], [20], [1], [8], [10], [], [16], [11], [12], [19], [1], [13], [18], [4], [20], [], [9], [4], [8], [0], [], [12], [10], [], [20], [14], [5], [], [3], [], [11], [17], [0], [11], [8], [4], [20], [8], [4], [], [16], [9], [2], [4], [], [17], [10], [5], [], [10], [11], [0]], "expected": [null, null, null, null, null, null, null, null, null, true, null, false, [1, 4, 8, 13, 15, 18, 19, 20], 18, null, false, true, null, null, true, null, null, [1, 4, 8, 11, 15, 18, 19, 20], 11, null, null, false, [1, 4, 8, 11, 15, 18, 19, 20], null, null, [1, 4, 8, 11, 12, 15, 18, 19, 20], null, false, null, [1, 4, 5, 8, 11, 12, 15, 18, 19], false, [1, 4, 5, 8, 11, 12, 15, 18, 19], true, null, null, null, 11, null, null, null, null, [0, 1, 5, 8, 11, 12, 15, 17, 18, 19, 20], null, 11, null, false, [0, 1, 2, 5, 8, 11, 12, 15, 16, 17, 18, 19, 20], 18, null, null, [0, 1, 2, 5, 8, 10, 11, 12, 15, 16, 17, 18, 19, 20], null, true, null], "hidden": true}
+ ]
+}

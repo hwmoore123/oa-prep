@@ -1,0 +1,34 @@
+{
+ "title": "Arithmetic parenthesization",
+ "level": "Hard",
+ "topics": [
+  "Dynamic programming"
+ ],
+ "mode": "function",
+ "entry": "max_expression",
+ "languages": [
+  "python"
+ ],
+ "banned": [
+  "heapq",
+  "bisect"
+ ],
+ "starter": {
+  "python": "def max_expression(nums, ops):\n    pass\n"
+ },
+ "params": [
+  "nums",
+  "ops"
+ ],
+ "tests": [
+  {"args": [[7, 4, 3, 5], ["+", "*", "+"]], "expected": 88},
+  {"args": [[-3, 2, -4], ["+", "*"]], "expected": 4},
+  {"args": [[5], []], "expected": 5, "hidden": true},
+  {"args": [[-5], []], "expected": -5, "hidden": true},
+  {"args": [[-2, -3], ["*"]], "expected": 6, "hidden": true},
+  {"args": [[-1, -2, -3, 4], ["*", "+", "*"]], "expected": 20, "hidden": true},
+  {"args": [[4, 1, 0, -5, 0, 4, 0], ["+", "+", "+", "*", "*", "*"]], "expected": 5, "hidden": true},
+  {"args": [[4, 2, 1, 0, 3, 3, 0], ["+", "*", "*", "*", "+", "*"]], "expected": 12, "hidden": true},
+  {"args": [[-3, 0, -3, -1, 2, -5, -4], ["*", "+", "*", "*", "+", "*"]], "expected": 252, "hidden": true}
+ ]
+}

@@ -1,3 +1,0 @@
-{"title":"Parcel Totals","level":"Easy","topics":["Hash map","Sorting"],"mode":"stdin",
-"starter":{"python":"n = int(input())\n","javascript":"const lines = require('fs').readFileSync(0, 'utf8').split('\\n');\n"},
-"tests":[{"stdin":"4\nlima 3\noslo 5\nlima 4\noslo 1\n","expected":"lima 7\noslo 6\n"},{"stdin":"2\nrome 5\nbern 5\n","expected":"bern 5\nrome 5\n"},{"stdin":"1\ncairo 1\n","expected":"cairo 1\n","hidden":true},{"stdin":"5\na 1\nb 2\nc 3\na 2\nb 1\n","expected":"a 3\nb 3\nc 3\n","hidden":true}]}

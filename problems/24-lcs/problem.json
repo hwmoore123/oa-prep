@@ -1,0 +1,33 @@
+{
+ "title": "Longest common subsequence",
+ "level": "Medium",
+ "topics": [
+  "Dynamic programming"
+ ],
+ "mode": "function",
+ "entry": "lcs",
+ "languages": [
+  "python"
+ ],
+ "banned": [
+  "heapq",
+  "bisect"
+ ],
+ "starter": {
+  "python": "def lcs(a, b):\n    pass\n"
+ },
+ "params": [
+  "a",
+  "b"
+ ],
+ "tests": [
+  {"args": ["hieroglyphology", "michaelangelo"], "expected": 5},
+  {"args": ["abc", "xyz"], "expected": 0},
+  {"args": ["", ""], "expected": 0, "hidden": true},
+  {"args": ["a", ""], "expected": 0, "hidden": true},
+  {"args": ["aaa", "aa"], "expected": 2, "hidden": true},
+  {"args": ["abcde", "ace"], "expected": 3, "hidden": true},
+  {"args": ["bcddaabcadac", "aadaccbcbccd"], "expected": 5, "hidden": true},
+  {"args": ["cacacdadbbabd", "adcabbcddd"], "expected": 7, "hidden": true}
+ ]
+}

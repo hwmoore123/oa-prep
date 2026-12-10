@@ -15,9 +15,23 @@ export function equal(a, b, tol = 0) {
   return a === b;
 }
 
+// Any valid answer counts for these two.
+function topo(adj, expected, got) {
+  if (expected === null || !Array.isArray(got)) return got === expected;
+  const at = new Map(got.map((u, i) => [u, i]));
+  return got.length === adj.length && adj.every((vs, u) => at.has(u) && vs.every(v => at.get(u) < at.get(v)));
+}
+function path([adj, s, t], expected, got) {
+  if (expected === null || !Array.isArray(got)) return got === expected;
+  return got.length === expected.length && got[0] === s && got.at(-1) === t
+    && got.slice(1).every((v, i) => adj[got[i]]?.includes(v));
+}
+
 export function check(problem, test, result) {
   if (result.error) return false;
   if (problem.mode === 'stdin') return lines(result.stdout) === lines(test.expected);
+  if (problem.compare === 'topo') return topo(test.args[0], test.expected, result.value);
+  if (problem.compare === 'path') return path(test.args, test.expected, result.value);
   const how = problem.compare || 'exact';
   const prep = how === 'unordered' ? sortOuter : how === 'unordered-deep' ? sortDeep : v => v;
   return equal(prep(result.value ?? null), prep(test.expected), how === 'float' ? 1e-6 : 0);

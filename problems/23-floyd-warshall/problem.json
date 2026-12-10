@@ -1,0 +1,31 @@
+{
+ "title": "Floyd-Warshall",
+ "level": "Medium",
+ "topics": [
+  "Graphs"
+ ],
+ "mode": "function",
+ "entry": "floyd_warshall",
+ "languages": [
+  "python"
+ ],
+ "banned": [
+  "heapq",
+  "bisect"
+ ],
+ "starter": {
+  "python": "def floyd_warshall(W):\n    pass\n"
+ },
+ "params": [
+  "W"
+ ],
+ "tests": [
+  {"args": [[[0, 3, null], [null, 0, -1], [2, null, 0]]], "expected": [[0, 3, 2], [1, 0, -1], [2, 5, 0]]},
+  {"args": [[[0, 1], [-2, 0]]], "expected": null},
+  {"args": [[]], "expected": [], "hidden": true},
+  {"args": [[[0]]], "expected": [[0]], "hidden": true},
+  {"args": [[[0, null], [null, 0]]], "expected": [[0, null], [null, 0]], "hidden": true},
+  {"args": [[[0, 8, 5, 6, 5, 5], [-1, 0, 6, 1, 0, 2], [null, null, 0, null, null, null], [null, null, null, 0, null, 5], [null, null, -2, null, 0, 5], [null, null, null, null, -3, 0]]], "expected": [[0, 8, 0, 6, 2, 5], [-1, 0, -3, 1, -1, 2], [null, null, 0, null, null, null], [null, null, 0, 0, 2, 5], [null, null, -2, null, 0, 5], [null, null, -5, null, -3, 0]], "hidden": true},
+  {"args": [[[0, null, null, null, null, null, null], [null, 0, null, null, 0, 2, null], [-2, null, 0, 5, null, 3, 5], [5, null, null, 0, -1, null, -1], [null, null, null, null, 0, 3, 0], [null, null, null, null, null, 0, 5], [null, 8, null, 1, null, 4, 0]]], "expected": [[0, null, null, null, null, null, null], [6, 0, null, 1, 0, 2, 0], [-2, 12, 0, 5, 4, 3, 4], [5, 7, null, 0, -1, 2, -1], [6, 8, null, 1, 0, 3, 0], [11, 13, null, 6, 5, 0, 5], [6, 8, null, 1, 0, 3, 0]], "hidden": true}
+ ]
+}

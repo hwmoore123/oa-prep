@@ -1,0 +1,32 @@
+{
+ "title": "Longest increasing subsequence",
+ "level": "Medium",
+ "topics": [
+  "Dynamic programming"
+ ],
+ "mode": "function",
+ "entry": "lis",
+ "languages": [
+  "python"
+ ],
+ "banned": [
+  "heapq",
+  "bisect"
+ ],
+ "starter": {
+  "python": "def lis(A):\n    pass\n"
+ },
+ "params": [
+  "A"
+ ],
+ "tests": [
+  {"args": [[10, 9, 2, 5, 3, 7, 101, 18]], "expected": 4},
+  {"args": [[4, 4, 4]], "expected": 1},
+  {"args": [[]], "expected": 0, "hidden": true},
+  {"args": [[1]], "expected": 1, "hidden": true},
+  {"args": [[5, 4, 3]], "expected": 1, "hidden": true},
+  {"args": [[1, 2, 3]], "expected": 3, "hidden": true},
+  {"args": [[13, 8, 12, 13, 18, 16, 11, 8, 8, 6, 4, 16, 16]], "expected": 4, "hidden": true},
+  {"args": [[-1, -2, -4, 5, -9, -5, -8, -9, 0, 5, -8, -4, 0, -8]], "expected": 4, "hidden": true}
+ ]
+}

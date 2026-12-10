@@ -1,0 +1,27 @@
+{
+ "title": "Trie",
+ "level": "Medium",
+ "topics": [
+  "Extras"
+ ],
+ "mode": "class",
+ "entry": "Trie",
+ "languages": [
+  "python"
+ ],
+ "banned": [
+  "heapq",
+  "bisect",
+  "startswith"
+ ],
+ "starter": {
+  "python": "class Trie:\n    def __init__(self):\n        pass\n\n    def insert(self, word):\n        pass\n\n    def contains(self, word):\n        pass\n\n    def starts_with(self, prefix):\n        pass\n"
+ },
+ "tests": [
+  {"ops": ["Trie", "insert", "contains", "contains", "starts_with"], "args": [[], ["apple"], ["apple"], ["app"], ["app"]], "expected": [null, null, true, false, true]},
+  {"ops": ["Trie", "contains", "insert", "contains", "starts_with"], "args": [[], ["a"], ["a"], ["a"], ["ab"]], "expected": [null, false, null, true, false]},
+  {"ops": ["Trie", "insert", "insert", "contains", "contains", "contains"], "args": [[], ["app"], ["apple"], ["app"], ["apple"], ["appl"]], "expected": [null, null, null, true, true, false], "hidden": true},
+  {"ops": ["Trie", "starts_with", "insert", "insert", "insert", "insert", "insert", "insert", "starts_with", "contains", "contains", "insert", "starts_with", "insert", "starts_with", "starts_with", "insert", "starts_with", "contains", "starts_with", "insert", "starts_with", "insert", "insert", "starts_with", "starts_with", "starts_with", "insert", "insert", "insert", "starts_with", "insert", "contains", "contains", "contains", "starts_with", "starts_with", "insert", "starts_with", "contains", "insert", "contains", "insert", "insert", "contains", "starts_with", "starts_with", "starts_with", "contains", "starts_with", "starts_with"], "args": [[], ["cdaa"], ["ba"], ["ca"], ["bbbb"], ["b"], ["bc"], ["ccb"], ["baad"], ["dbb"], ["aaab"], ["aacb"], ["c"], ["aab"], ["bdca"], ["cddc"], ["bdbb"], ["dba"], ["b"], ["acbb"], ["cad"], ["aad"], ["b"], ["ab"], ["cc"], ["cd"], ["cc"], ["cdc"], ["bacb"], ["aad"], ["b"], ["bdd"], ["d"], ["ac"], ["bd"], ["cab"], ["ddc"], ["ab"], ["b"], ["abb"], ["da"], ["bcd"], ["d"], ["abcd"], ["ddd"], ["ca"], ["b"], ["b"], ["dbcb"], ["aa"], ["b"]], "expected": [null, false, null, null, null, null, null, null, false, false, false, null, true, null, false, false, null, false, true, false, null, false, null, null, true, false, true, null, null, null, true, null, false, false, false, false, false, null, true, false, null, false, null, null, false, true, true, true, false, true, true], "hidden": true},
+  {"ops": ["Trie", "insert", "insert", "starts_with", "starts_with", "starts_with", "contains", "starts_with", "starts_with", "insert", "insert", "insert", "contains", "contains", "contains", "starts_with", "starts_with", "contains", "starts_with", "starts_with", "insert", "contains", "contains", "starts_with", "contains", "contains", "insert", "starts_with", "contains", "starts_with", "starts_with", "contains", "contains", "insert", "starts_with", "contains", "starts_with", "insert", "insert", "insert", "contains", "insert", "starts_with", "contains", "contains", "insert", "contains", "starts_with", "contains", "contains", "starts_with"], "args": [[], ["cdcb"], ["b"], ["bbd"], ["ccc"], ["ccd"], ["d"], ["aa"], ["a"], ["c"], ["cd"], ["bbc"], ["aaaa"], ["adba"], ["c"], ["c"], ["bd"], ["dd"], ["dbbc"], ["dabc"], ["abd"], ["caa"], ["bbc"], ["abd"], ["dcb"], ["cad"], ["cad"], ["da"], ["ad"], ["daba"], ["bac"], ["ab"], ["cdcd"], ["a"], ["da"], ["d"], ["dbda"], ["a"], ["cc"], ["cad"], ["b"], ["cddc"], ["dadb"], ["cb"], ["bdba"], ["bdac"], ["d"], ["ddb"], ["a"], ["cc"], ["a"]], "expected": [null, null, null, false, false, false, false, false, false, null, null, null, false, false, true, true, false, false, false, false, null, false, true, true, false, false, null, false, false, false, false, false, false, null, false, false, false, null, null, null, true, null, false, false, false, null, false, false, true, true, true], "hidden": true}
+ ]
+}

@@ -1,0 +1,28 @@
+{
+ "title": "Doubly linked list",
+ "level": "Easy",
+ "topics": [
+  "Sequences"
+ ],
+ "mode": "class",
+ "entry": "LinkedDeque",
+ "languages": [
+  "python"
+ ],
+ "banned": [
+  "heapq",
+  "bisect",
+  "collections",
+  "pop",
+  "insert"
+ ],
+ "starter": {
+  "python": "class LinkedDeque:\n    def __init__(self):\n        pass\n\n    def push_front(self, x):\n        pass\n\n    def push_back(self, x):\n        pass\n\n    def pop_front(self):\n        pass\n\n    def pop_back(self):\n        pass\n\n    def to_list(self):\n        pass\n"
+ },
+ "tests": [
+  {"ops": ["LinkedDeque", "push_back", "push_back", "push_front", "to_list", "pop_front", "pop_back", "to_list"], "args": [[], [1], [2], [0], [], [], [], []], "expected": [null, null, null, null, [0, 1, 2], 0, 2, [1]]},
+  {"ops": ["LinkedDeque", "pop_back", "push_front", "pop_back", "push_back", "pop_front", "to_list"], "args": [[], [], [1], [], [2], [], []], "expected": [null, null, null, 1, null, 2, []]},
+  {"ops": ["LinkedDeque", "pop_front", "push_front", "push_front", "push_back", "pop_front", "push_front", "push_back", "push_front", "push_front", "push_back", "push_front", "push_front", "pop_front", "to_list", "push_back", "push_front", "pop_front", "push_back", "push_front", "push_front", "push_front", "push_front", "push_back", "push_back", "to_list", "push_front", "push_back", "push_front", "push_back", "push_front", "push_back", "push_back", "pop_back", "to_list", "push_back", "to_list", "pop_back", "push_back", "push_back", "push_front", "to_list"], "args": [[], [], [59], [51], [46], [], [82], [38], [13], [7], [45], [41], [41], [], [], [13], [25], [], [62], [71], [5], [95], [27], [52], [82], [], [0], [16], [80], [53], [10], [99], [23], [], [], [56], [], [], [71], [81], [46], []], "expected": [null, null, null, null, null, 51, null, null, null, null, null, null, null, 41, [41, 7, 13, 82, 59, 46, 38, 45], null, null, 25, null, null, null, null, null, null, null, [27, 95, 5, 71, 41, 7, 13, 82, 59, 46, 38, 45, 13, 62, 52, 82], null, null, null, null, null, null, null, 23, [10, 80, 0, 27, 95, 5, 71, 41, 7, 13, 82, 59, 46, 38, 45, 13, 62, 52, 82, 16, 53, 99], null, [10, 80, 0, 27, 95, 5, 71, 41, 7, 13, 82, 59, 46, 38, 45, 13, 62, 52, 82, 16, 53, 99, 56], 56, null, null, null, [46, 10, 80, 0, 27, 95, 5, 71, 41, 7, 13, 82, 59, 46, 38, 45, 13, 62, 52, 82, 16, 53, 99, 71, 81]], "hidden": true},
+  {"ops": ["LinkedDeque", "push_back", "push_back", "push_front", "push_front", "push_front", "push_front", "pop_front", "push_front", "push_front", "push_front", "pop_front", "push_front", "push_back", "push_back", "pop_back", "push_front", "pop_front", "pop_back", "pop_back", "pop_front", "push_back", "push_back", "pop_front", "push_front", "push_front", "pop_front", "push_back", "pop_front", "push_front", "push_front", "pop_back", "push_front", "pop_front", "push_front", "pop_back", "push_back", "push_front", "push_back", "pop_back", "pop_front", "to_list"], "args": [[], [44], [45], [62], [85], [99], [65], [], [99], [34], [96], [], [61], [73], [71], [], [22], [], [], [], [], [48], [6], [], [23], [10], [], [94], [], [71], [72], [], [36], [], [52], [], [66], [2], [45], [], [], []], "expected": [null, null, null, null, null, null, null, 65, null, null, null, 96, null, null, null, 71, null, 22, 73, 45, 61, null, null, 34, null, null, 10, null, 23, null, null, 94, null, 36, null, 6, null, null, null, 45, 2, [52, 72, 71, 99, 99, 85, 62, 44, 48, 66]], "hidden": true}
+ ]
+}

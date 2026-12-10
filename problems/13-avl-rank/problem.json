@@ -1,0 +1,28 @@
+{
+ "title": "Augmented AVL tree",
+ "level": "Hard",
+ "topics": [
+  "Trees"
+ ],
+ "mode": "class",
+ "entry": "RankTree",
+ "languages": [
+  "python"
+ ],
+ "banned": [
+  "heapq",
+  "bisect",
+  "sorted",
+  "sort"
+ ],
+ "starter": {
+  "python": "class RankTree:\n    def __init__(self):\n        pass\n\n    def insert(self, key):\n        pass\n\n    def rank(self, key):\n        pass\n\n    def count(self, lo, hi):\n        pass\n\n    def height(self):\n        pass\n"
+ },
+ "tests": [
+  {"ops": ["RankTree", "insert", "insert", "insert", "rank", "rank", "count", "height"], "args": [[], [5], [1], [9], [5], [6], [1, 5], []], "expected": [null, null, null, null, 1, 2, 2, 1]},
+  {"ops": ["RankTree", "rank", "count", "insert", "insert", "count", "rank", "rank"], "args": [[], [3], [0, 9], [4], [4], [4, 4], [4], [5]], "expected": [null, 0, 0, null, null, 1, 0, 1]},
+  {"ops": ["RankTree", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "height", "rank", "count"], "args": [[], [0], [1], [2], [3], [4], [5], [6], [7], [8], [9], [10], [11], [12], [13], [14], [], [7], [3, 20]], "expected": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 3, 7, 12], "hidden": true},
+  {"ops": ["RankTree", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "rank", "rank", "insert", "rank", "rank", "count", "rank", "count", "count", "insert", "count", "count", "count", "rank", "insert", "count", "rank", "insert", "count", "insert", "insert", "insert", "count", "rank", "count", "count", "rank", "rank", "count", "rank", "count", "count", "count", "insert", "rank", "count", "count", "insert", "insert", "rank", "insert", "count", "insert", "insert", "insert", "count", "rank", "insert", "count"], "args": [[], [16], [15], [14], [5], [10], [2], [15], [10], [19], [8], [7], [2], [3], [6], [14, 19], [2], [8, 16], [0, 12], [3], [9, 18], [0, 20], [1, 14], [15], [9], [1, 19], [11], [20], [5, 15], [4], [19], [17], [9, 20], [12], [1, 18], [13, 19], [13], [0], [16, 16], [20], [15, 17], [1, 4], [0, 8], [13], [11], [7, 12], [10, 17], [19], [11], [13], [7], [1, 19], [20], [19], [10], [3, 15], [7], [10], [2, 17]], "expected": [null, null, null, null, null, null, null, null, null, null, 2, 2, null, 1, 2, 4, 0, 4, 3, null, 4, 8, 5, 5, null, 9, 5, null, 5, null, null, null, 8, 6, 10, 5, 6, 0, 1, 11, 3, 3, 4, null, 6, 2, 6, null, null, 7, null, 14, null, null, null, 10, 4, null, 13], "hidden": true},
+  {"ops": ["RankTree", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "insert", "count", "rank", "insert", "insert", "insert", "count", "rank", "count", "rank", "rank", "insert", "rank", "insert", "rank", "insert", "count", "insert", "rank", "insert", "count", "insert", "rank", "insert", "insert", "insert", "rank", "rank", "insert", "rank", "insert", "insert", "count", "count", "insert", "rank", "insert", "rank", "count", "insert", "insert", "rank", "insert", "insert", "insert", "insert", "count", "rank", "rank", "rank", "count"], "args": [[], [7], [14], [13], [7], [1], [0], [14], [8], [5, 17], [15], [15], [1], [5], [2, 3], [6], [1, 15], [10], [4], [9], [12], [5], [14], [19], [4, 10], [3], [8], [12], [3, 16], [12], [3], [5], [12], [13], [13], [0], [0], [0], [5], [18], [3, 6], [15, 17], [14], [17], [0], [10], [10, 20], [0], [0], [8], [9], [12], [3], [14], [11, 20], [13], [11], [1], [5, 19]], "expected": [null, null, null, null, null, null, null, null, null, 4, 6, null, null, null, 0, 3, 7, 5, 2, null, 6, null, 7, null, 4, null, 5, null, 9, null, 2, null, null, null, 8, 0, null, 0, null, null, 2, 1, null, 11, null, 7, 6, null, null, 5, null, null, null, null, 6, 8, 7, 1, 10], "hidden": true}
+ ]
+}

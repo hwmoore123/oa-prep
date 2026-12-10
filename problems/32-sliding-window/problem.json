@@ -1,0 +1,33 @@
+{
+ "title": "Sliding window",
+ "level": "Easy",
+ "topics": [
+  "Extras"
+ ],
+ "mode": "function",
+ "entry": "longest_unique",
+ "languages": [
+  "python"
+ ],
+ "banned": [
+  "heapq",
+  "bisect"
+ ],
+ "starter": {
+  "python": "def longest_unique(s):\n    pass\n"
+ },
+ "params": [
+  "s"
+ ],
+ "tests": [
+  {"args": ["abcabcbb"], "expected": 3},
+  {"args": ["bbbb"], "expected": 1},
+  {"args": [""], "expected": 0, "hidden": true},
+  {"args": ["a"], "expected": 1, "hidden": true},
+  {"args": ["abba"], "expected": 2, "hidden": true},
+  {"args": ["pwwkew"], "expected": 3, "hidden": true},
+  {"args": ["tmmzuxt"], "expected": 5, "hidden": true},
+  {"args": ["bdcbcbababadacaabbbdbdbbcaadad"], "expected": 3, "hidden": true},
+  {"args": ["abcdefgabcdefgh"], "expected": 8, "hidden": true}
+ ]
+}

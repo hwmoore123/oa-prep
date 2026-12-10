@@ -1,6 +1,6 @@
 # OA Prep
 
-Practice for coding online assessments: timed tests, an in-browser editor, and automatic grading in Python and JavaScript. Code runs in your browser, and progress is saved there too.
+Practice writing 32 core algorithms from scratch in Python, with an in-browser editor and automatic grading. Code runs in your browser, and progress is saved there too.
 
 ## Run it locally
 
@@ -23,6 +23,6 @@ Then open http://localhost:8000.
 | `class` | Defines the class named in `entry` | `ops`, `args`, `expected` |
 | `stdin` | Reads input, prints output | `stdin`, `expected` |
 
-Optional fields: `hidden: true` on a test, `compare` (`exact`, `unordered`, `unordered-deep`, `float`), `timeLimitMs`, `languages`.
+Optional fields: `hidden: true` on a test, `compare` (`exact`, `unordered`, `unordered-deep`, `float`, `topo`, `path`), `banned` (Python names the code may not use), `timeLimitMs`, `languages`.
 
 Timed sets are listed in `problems/assessments.json`. "Hidden" tests are hidden in the app only: anyone who can see this repository can read them.

@@ -1,0 +1,27 @@
+{
+ "title": "Sequence AVL tree",
+ "level": "Hard",
+ "topics": [
+  "Trees"
+ ],
+ "mode": "class",
+ "entry": "SequenceAVL",
+ "languages": [
+  "python"
+ ],
+ "banned": [
+  "heapq",
+  "bisect"
+ ],
+ "starter": {
+  "python": "class SequenceAVL:\n    def __init__(self):\n        pass\n\n    def insert_at(self, i, x):\n        pass\n\n    def get_at(self, i):\n        pass\n\n    def delete_at(self, i):\n        pass\n\n    def to_list(self):\n        pass\n\n    def height(self):\n        pass\n"
+ },
+ "tests": [
+  {"ops": ["SequenceAVL", "insert_at", "insert_at", "insert_at", "to_list", "get_at", "height"], "args": [[], [0, "a"], [1, "c"], [1, "b"], [], [2], []], "expected": [null, null, null, null, ["a", "b", "c"], "c", 1]},
+  {"ops": ["SequenceAVL", "insert_at", "insert_at", "delete_at", "to_list", "delete_at", "to_list"], "args": [[], [0, 5], [0, 6], [1], [], [0], []], "expected": [null, null, null, null, [6], null, []]},
+  {"ops": ["SequenceAVL", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "height", "get_at", "to_list"], "args": [[], [0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [5, 5], [6, 6], [7, 7], [8, 8], [9, 9], [10, 10], [11, 11], [12, 12], [13, 13], [14, 14], [], [7], []], "expected": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 3, 7, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]], "hidden": true},
+  {"ops": ["SequenceAVL", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "height", "get_at"], "args": [[], [0, 0], [0, 1], [0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13], [0, 14], [0, 15], [0, 16], [0, 17], [0, 18], [0, 19], [0, 20], [0, 21], [0, 22], [0, 23], [0, 24], [0, 25], [0, 26], [0, 27], [0, 28], [0, 29], [0, 30], [], [0]], "expected": [null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, null, 4, 30], "hidden": true},
+  {"ops": ["SequenceAVL", "insert_at", "get_at", "insert_at", "to_list", "insert_at", "delete_at", "insert_at", "insert_at", "insert_at", "insert_at", "get_at", "insert_at", "insert_at", "to_list", "get_at", "insert_at", "insert_at", "get_at", "delete_at", "insert_at", "get_at", "get_at", "to_list", "delete_at", "insert_at", "get_at", "get_at", "get_at", "to_list", "insert_at", "to_list", "insert_at", "insert_at", "get_at", "delete_at", "insert_at", "get_at", "get_at", "insert_at", "delete_at", "delete_at", "get_at", "delete_at", "insert_at", "get_at", "get_at", "delete_at", "to_list", "delete_at", "insert_at", "to_list"], "args": [[], [0, 53], [0], [1, 63], [], [2, 20], [2], [0, 53], [2, 68], [1, 43], [3, 69], [4], [6, 39], [1, 77], [], [3], [6, 99], [4, 98], [5], [5], [7, 4], [1], [1], [], [8], [6, 0], [1], [4], [5], [], [9, 41], [], [11, 3], [0, 43], [11], [0], [8, 3], [2], [5], [10, 51], [12], [6], [11], [2], [2, 94], [9], [3], [10], [], [7], [10, 9], []], "expected": [null, null, 53, null, [53, 63], null, null, null, null, null, null, 68, null, null, [53, 77, 43, 53, 69, 68, 63, 39], 53, null, null, 69, null, null, 77, 77, [53, 77, 43, 53, 98, 68, 99, 4, 63, 39], null, null, 77, 98, 68, [53, 77, 43, 53, 98, 68, 0, 99, 4, 39], null, [53, 77, 43, 53, 98, 68, 0, 99, 4, 41, 39], null, null, 39, null, null, 43, 68, null, null, null, 3, null, null, 51, 53, null, [53, 77, 94, 53, 98, 68, 99, 3, 4, 51, 3], null, null, [53, 77, 94, 53, 98, 68, 99, 4, 51, 3, 9]], "hidden": true},
+  {"ops": ["SequenceAVL", "insert_at", "insert_at", "insert_at", "get_at", "to_list", "to_list", "get_at", "insert_at", "get_at", "delete_at", "to_list", "delete_at", "delete_at", "get_at", "to_list", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "insert_at", "get_at", "insert_at", "get_at", "insert_at", "to_list", "insert_at", "get_at", "delete_at", "delete_at", "to_list", "get_at", "insert_at", "to_list", "get_at", "insert_at", "insert_at", "delete_at", "insert_at", "get_at", "to_list", "delete_at", "insert_at", "delete_at", "insert_at", "get_at", "get_at", "get_at", "delete_at", "insert_at", "to_list"], "args": [[], [0, 88], [0, 84], [0, 2], [2], [], [], [2], [0, 98], [2], [1], [], [0], [0], [0], [], [1, 64], [0, 73], [1, 92], [0, 75], [5, 4], [3, 86], [6], [7, 15], [3], [2, 79], [], [9, 5], [7], [3], [6], [], [3], [3, 94], [], [2], [6, 20], [2, 62], [3], [1, 66], [8], [], [9], [5, 34], [3], [3, 4], [9], [0], [9], [8], [4, 5], []], "expected": [null, null, null, null, 88, [2, 84, 88], [2, 84, 88], 88, null, 84, null, [98, 84, 88], null, null, 88, [88], null, null, null, null, null, null, 4, null, 86, null, [75, 73, 79, 92, 86, 88, 64, 4, 15], null, 4, null, null, [75, 73, 79, 86, 88, 64, 15, 5], 86, null, [75, 73, 79, 94, 86, 88, 64, 15, 5], 79, null, null, null, null, 64, [75, 66, 73, 62, 94, 86, 88, 20, 64, 15, 5], null, null, null, null, 64, 75, 64, null, null, [75, 66, 73, 4, 5, 94, 34, 86, 88, 64, 5]], "hidden": true}
+ ]
+}

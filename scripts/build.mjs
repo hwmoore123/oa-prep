@@ -14,7 +14,7 @@ const text = (...p) => existsSync(join(root, ...p)) ? readFileSync(join(root, ..
 const PY = `import sys, json, runpy
 run = runpy.run_path(sys.argv[1])["run_case"]
 d = json.load(sys.stdin)
-for t in d["tests"]: print(run(d["mode"], d["entry"], d["code"], json.dumps(t)))`;
+for t in d["tests"]: print(run(d["mode"], d["entry"], d["code"], json.dumps({**t, "banned": d.get("banned")})))`;
 
 const problems = [];
 for (const dir of readdirSync(join(root, 'problems'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name).sort()) {
@@ -28,14 +28,14 @@ for (const dir of readdirSync(join(root, 'problems'), { withFileTypes: true }).f
   if (!['Easy', 'Medium', 'Hard'].includes(p.level)) bad('level must be Easy, Medium or Hard');
   if (!['function', 'stdin', 'class'].includes(p.mode)) bad(`unknown mode "${p.mode}"`);
   if (p.mode !== 'stdin' && !/^[A-Za-z_$][\w$]*$/.test(p.entry || '')) bad('entry must name the function or class to call');
-  if (!['exact', 'unordered', 'unordered-deep', 'float'].includes(p.compare || 'exact')) bad(`unknown compare "${p.compare}"`);
+  if (!['exact', 'unordered', 'unordered-deep', 'float', 'topo', 'path'].includes(p.compare || 'exact')) bad(`unknown compare "${p.compare}"`);
   if (!p.statement) bad('statement.md is missing');
   const need = { function: ['args'], stdin: ['stdin'], class: ['ops', 'args'] }[p.mode] || [];
   if (!p.tests?.length) { bad('no tests'); continue; }
   if (p.tests.every(t => t.hidden)) bad('at least one test must be visible');
   p.tests.forEach((t, i) => [...need, 'expected'].forEach(k => { if (!(k in t)) bad(`test ${i + 1} has no "${k}"`); }));
   if (p.solution) {
-    const r = spawnSync('python3', ['-c', PY, join(root, 'js/harness.py')], { input: JSON.stringify({ mode: p.mode, entry: p.entry ?? '', code: p.solution, tests: p.tests }), encoding: 'utf8', timeout: 60000 });
+    const r = spawnSync('python3', ['-c', PY, join(root, 'js/harness.py')], { input: JSON.stringify({ mode: p.mode, entry: p.entry ?? '', code: p.solution, banned: p.banned, tests: p.tests }), encoding: 'utf8', timeout: 60000 });
     if (r.status !== 0) bad(`solution.py did not finish: ${r.stderr || r.error}`);
     else r.stdout.trim().split('\n').forEach((l, i) => { const res = JSON.parse(l); if (!check(p, p.tests[i], res)) bad(`solution.py fails test ${i + 1}: ${res.error || JSON.stringify(res.value ?? res.stdout)}`); });
   } else console.warn(`warning: ${dir} has no solution.py, so its tests are unchecked`);
@@ -49,7 +49,5 @@ for (const a of assessments) {
 }
 
 if (errors.length) { console.error(errors.join('\n')); process.exit(1); }
-const rank = { Easy: 0, Medium: 1, Hard: 2 };
-problems.sort((a, b) => rank[a.level] - rank[b.level] || a.title.localeCompare(b.title));
-writeFileSync(join(root, 'data/problems.json'), JSON.stringify({ problems, assessments }, null, 1) + '\n');
+writeFileSync(join(root, 'data/problems.json'), JSON.stringify({ problems, assessments }) + '\n');
 console.log(`OK: ${problems.length} problems, ${assessments.length} assessments`);

@@ -66,7 +66,17 @@ function home() {
   app.innerHTML = `
     ${s ? `<div class="banner"><span><b>${esc(s.title)}</b> is in progress. <span class="num" data-clock></span> left.</span><a class="btn primary" href="#/s/0">Resume</a></div>` : ''}
     <section>
-      <h1>Assessments</h1>
+      <div class="row"><h1>Algorithms</h1><span class="muted num">${solved} of ${problems.length} solved</span></div>
+      <div class="filters">
+        <input id="q" type="search" placeholder="Search algorithms" aria-label="Search algorithms" value="${esc(filter.q)}">
+        <select data-f="level" aria-label="Level">${opt('', 'Any level', filter.level)}${['Easy', 'Medium', 'Hard'].map(v => opt(v, v, filter.level)).join('')}</select>
+        <select data-f="topic" aria-label="Topic">${opt('', 'Any topic', filter.topic)}${topics.map(v => opt(v, v, filter.topic)).join('')}</select>
+        <select data-f="status" aria-label="Status">${opt('', 'Any status', filter.status)}${opt('new', 'Not started', filter.status)}${opt('attempted', 'Attempted', filter.status)}${opt('solved', 'Solved', filter.status)}</select>
+      </div>
+      <ul class="list" id="list"></ul>
+    </section>
+    <section>
+      <h2>Timed practice</h2>
       <div class="sets">
         ${sets.map((a, i) => `<article class="set"><h3>${esc(a.title)}</h3><p>${esc(a.description || '')}</p>
           <div class="row"><span class="num muted">${a.minutes} min · ${count(a.problems.length, 'problem')}</span>
@@ -79,16 +89,6 @@ function home() {
             <div class="row"><span class="muted" id="mockmsg"></span><button class="primary" ${s ? 'disabled' : ''}>Start</button></div>
           </form></article>
       </div>
-    </section>
-    <section>
-      <div class="row"><h2>Problems</h2><span class="muted num">${solved} of ${problems.length} solved</span></div>
-      <div class="filters">
-        <input id="q" type="search" placeholder="Search problems" aria-label="Search problems" value="${esc(filter.q)}">
-        <select data-f="level" aria-label="Level">${opt('', 'Any level', filter.level)}${['Easy', 'Medium', 'Hard'].map(v => opt(v, v, filter.level)).join('')}</select>
-        <select data-f="topic" aria-label="Topic">${opt('', 'Any topic', filter.topic)}${topics.map(v => opt(v, v, filter.topic)).join('')}</select>
-        <select data-f="status" aria-label="Status">${opt('', 'Any status', filter.status)}${opt('new', 'Not started', filter.status)}${opt('attempted', 'Attempted', filter.status)}${opt('solved', 'Solved', filter.status)}</select>
-      </div>
-      <ul class="list" id="list"></ul>
     </section>
     ${store.history.length ? `<section><h2>Past results</h2><ul class="list">${store.history.map(h => `<li><a href="#/r/${h.id}"><span class="grow">${esc(h.title)}</span><span class="muted num">${new Date(h.startedAt).toLocaleDateString()}</span><b class="num">${score(h)}%</b></a></li>`).join('')}</ul></section>` : ''}`;
   listing();
@@ -114,7 +114,7 @@ function listing() {
   const rows = problems.filter(p => (!q || p.title.toLowerCase().includes(q)) && (!filter.level || p.level === filter.level)
     && (!filter.topic || p.topics?.includes(filter.topic)) && (!filter.status || (store.status[p.id] || 'new') === filter.status));
   const label = { solved: 'Solved', attempted: 'Attempted' };
-  $('#list').innerHTML = rows.map(p => `<li><a href="#/p/${p.id}"><span class="dot ${store.status[p.id] || ''}"></span><span class="grow">${esc(p.title)}</span>
+  $('#list').innerHTML = rows.map(p => `<li><a href="#/p/${p.id}"><span class="dot ${store.status[p.id] || ''}"></span><span class="num muted idx">${problems.indexOf(p) + 1}</span><span class="grow">${esc(p.title)}</span>
     <span class="muted hide-s">${esc((p.topics || []).join(', '))}</span><span class="muted">${label[store.status[p.id]] || ''}</span><span class="lvl">${p.level}</span></a></li>`).join('')
     || '<li class="empty">No problems match these filters.</li>';
 }
@@ -202,10 +202,10 @@ function workspace(p, s, idx) {
     <section class="statement"><h1>${esc(p.title)}</h1>
       <p class="muted">${p.level}${s ? '' : ' · ' + esc((p.topics || []).join(', '))}</p>
       <div class="md">${md(p.statement)}</div>
-      ${!s && p.solution ? `<details><summary>Show solution (Python)</summary><pre>${esc(p.solution)}</pre></details>` : ''}
+      ${!s && p.solution ? `<details><summary>Show solution</summary><pre>${esc(p.solution)}</pre></details>` : ''}
     </section>
     <section class="side">
-      <div class="tools"><select id="lang" aria-label="Language">${langs.map(l => `<option value="${l}" ${l === lang ? 'selected' : ''}>${LANGS[l]}</option>`).join('')}</select>
+      <div class="tools"><select id="lang" aria-label="Language" ${langs.length < 2 ? 'hidden' : ''}>${langs.map(l => `<option value="${l}" ${l === lang ? 'selected' : ''}>${LANGS[l]}</option>`).join('')}</select>
         <button id="reset">Reset</button><span class="grow"></span>
         <button id="run" title="Ctrl/Cmd + Enter">Run samples</button><button id="submit" class="primary" title="Ctrl/Cmd + Shift + Enter">Submit</button></div>
       <div class="editor" id="editor"></div>
@@ -276,7 +276,9 @@ function workspace(p, s, idx) {
 
   function show(out, tests, res, all) {
     const ok = res.filter(r => r.pass).length;
-    const shown = tests.map((t, i) => [t, res[i], i]).filter(([t]) => !t.hidden);
+    const miss = s ? -1 : tests.findIndex((t, i) => t.hidden && !res[i].pass && res[i].status !== 'skipped');
+    const shown = tests.map((t, i) => [t, res[i], i]).filter(([t, , i]) => !t.hidden || i === miss);
+    shown.sort((a, b) => a[1].pass - b[1].pass || a[2] - b[2]);
     const hid = tests.map((t, i) => [t, res[i]]).filter(([t]) => t.hidden);
     const hidOk = hid.filter(([, r]) => r.pass).length;
     const bad = hid.find(([, r]) => !r.pass)?.[1];
@@ -292,14 +294,14 @@ function workspace(p, s, idx) {
 function caseBox(p, t, r, i) {
   const names = p.params || [];
   const input = p.mode === 'stdin' ? t.stdin
-    : p.mode === 'class' ? t.ops.map((op, k) => `${op}(${t.args[k].map(a => JSON.stringify(a)).join(', ')})`).join('\n')
+    : p.mode === 'class' ? t.ops.map((op, k) => `${op}(${t.args[k].map(a => JSON.stringify(a)).join(', ')})${t.expected[k] === null && r?.value?.[k] == null ? '' : `  →  ${JSON.stringify(t.expected[k])}`}${r?.value && JSON.stringify(r.value[k] ?? null) !== JSON.stringify(t.expected[k]) ? `   ✗ yours: ${JSON.stringify(r.value[k] ?? null)}` : ''}`).join('\n')
     : t.args.map((a, k) => `${names[k] || 'arg' + (k + 1)} = ${JSON.stringify(a)}`).join('\n');
   const f = v => p.mode === 'stdin' ? v : JSON.stringify(v);
   const part = (label, v) => `<dt>${label}</dt><dd><pre>${esc(clip(String(v)))}</pre></dd>`;
   const word = r && ({ pass: 'Pass', fail: 'Wrong answer', error: 'Error', timeout: 'Time limit', skipped: 'Not run' })[r.status];
-  return `<div class="case"><h4>Sample ${i + 1}${r ? ` <span class="${r.pass ? 'good' : 'bad'}">${word}</span>` : ''}</h4><dl>
-    ${part('Input', input)}${part('Expected', f(t.expected))}
-    ${r && !r.error && r.status !== 'skipped' ? part('Yours', p.mode === 'stdin' ? r.stdout : f(r.value ?? null)) : ''}
+  return `<div class="case"><h4>${t.hidden ? 'Hidden test' : 'Sample'} ${i + 1}${r ? ` <span class="${r.pass ? 'good' : 'bad'}">${word}</span>` : ''}</h4><dl>
+    ${part(p.mode === 'class' ? 'Calls' : 'Input', input)}${p.mode === 'class' ? '' : part('Expected', f(t.expected))}
+    ${r && !r.error && r.status !== 'skipped' && p.mode !== 'class' ? part('Yours', p.mode === 'stdin' ? r.stdout : f(r.value ?? null)) : ''}
     ${r?.error ? part('Error', r.error) : ''}${r?.stdout && p.mode !== 'stdin' ? part('Printed', r.stdout) : ''}</dl></div>`;
 }
 

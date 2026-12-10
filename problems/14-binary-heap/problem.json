@@ -1,0 +1,30 @@
+{
+ "title": "Binary heap",
+ "level": "Medium",
+ "topics": [
+  "Trees"
+ ],
+ "mode": "class",
+ "entry": "MaxHeap",
+ "languages": [
+  "python"
+ ],
+ "banned": [
+  "heapq",
+  "bisect",
+  "sorted",
+  "sort",
+  "max"
+ ],
+ "starter": {
+  "python": "class MaxHeap:\n    def __init__(self, items):\n        pass\n\n    def insert(self, x):\n        pass\n\n    def find_max(self):\n        pass\n\n    def delete_max(self):\n        pass\n"
+ },
+ "tests": [
+  {"ops": ["MaxHeap", "find_max", "insert", "delete_max", "delete_max"], "args": [[[3, 1, 5]], [], [9], [], []], "expected": [null, 5, null, 9, 5]},
+  {"ops": ["MaxHeap", "find_max", "delete_max", "insert", "find_max"], "args": [[[]], [], [], [4], []], "expected": [null, null, null, null, 4]},
+  {"ops": ["MaxHeap", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max"], "args": [[[8, 2, 37, 14, 24, 14, 32, 22, 28, 14, 39, 21, 35, 19, 20, 31, 25, 40, 8, 36, 9, 37, 13, 31, 0, 10, 29, 0, 0, 25]], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], [], []], "expected": [null, 40, 39, 37, 37, 36, 35, 32, 31, 31, 29, 28, 25, 25, 24, 22, 21, 20, 19, 14, 14, 14, 13, 10, 9, 8, 8, 2, 0, 0, 0, null], "hidden": true},
+  {"ops": ["MaxHeap", "insert", "insert", "find_max", "delete_max", "delete_max", "insert", "delete_max", "insert", "insert", "delete_max", "find_max", "find_max", "insert", "insert", "delete_max", "insert", "insert", "delete_max", "delete_max", "insert", "insert", "find_max", "find_max", "delete_max", "delete_max", "insert", "insert", "insert", "insert", "find_max", "find_max", "find_max", "insert", "insert", "find_max", "insert", "delete_max", "insert", "find_max", "insert"], "args": [[[]], [38], [44], [], [], [], [50], [], [47], [3], [], [], [], [31], [0], [], [37], [33], [], [], [34], [50], [], [], [], [], [9], [30], [39], [47], [], [], [], [17], [26], [], [20], [], [5], [], [20]], "expected": [null, null, null, 44, 44, 38, null, 50, null, null, 47, 3, 3, null, null, 31, null, null, 37, 33, null, null, 50, 50, 50, 34, null, null, null, null, 47, 47, 47, null, null, 47, null, 47, null, 39, null], "hidden": true},
+  {"ops": ["MaxHeap", "find_max", "find_max", "insert", "insert", "insert", "insert", "insert", "delete_max", "delete_max", "insert", "insert", "insert", "delete_max", "find_max", "insert", "delete_max", "delete_max", "insert", "find_max", "insert", "insert", "find_max", "find_max", "insert", "insert", "find_max", "insert", "delete_max", "delete_max", "insert", "insert", "insert", "delete_max", "delete_max", "insert", "insert", "delete_max", "insert", "insert", "insert"], "args": [[[47, 14, 14, 41, 21, 28, 50, 9, 38, 10]], [], [], [36], [45], [30], [7], [12], [], [], [14], [31], [18], [], [], [43], [], [], [17], [], [40], [27], [], [], [15], [35], [], [48], [], [], [35], [34], [43], [], [], [9], [17], [], [15], [50], [23]], "expected": [null, 50, 50, null, null, null, null, null, 50, 47, null, null, null, 45, 41, null, 43, 41, null, 38, null, null, 40, 40, null, null, 40, null, 48, 40, null, null, null, 43, 38, null, null, 36, null, null, null], "hidden": true},
+  {"ops": ["MaxHeap", "delete_max", "delete_max", "delete_max", "delete_max", "delete_max"], "args": [[[2, 2, 2, 1]], [], [], [], [], []], "expected": [null, 2, 2, 2, 1, null], "hidden": true}
+ ]
+}

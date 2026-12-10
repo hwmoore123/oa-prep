@@ -1,0 +1,26 @@
+{
+ "title": "Union-find",
+ "level": "Medium",
+ "topics": [
+  "Extras"
+ ],
+ "mode": "class",
+ "entry": "UnionFind",
+ "languages": [
+  "python"
+ ],
+ "banned": [
+  "heapq",
+  "bisect"
+ ],
+ "starter": {
+  "python": "class UnionFind:\n    def __init__(self, n):\n        pass\n\n    def union(self, a, b):\n        pass\n\n    def connected(self, a, b):\n        pass\n\n    def size(self, a):\n        pass\n"
+ },
+ "tests": [
+  {"ops": ["UnionFind", "union", "connected", "connected", "size"], "args": [[4], [0, 1], [0, 1], [0, 2], [1]], "expected": [null, true, true, false, 2]},
+  {"ops": ["UnionFind", "union", "union", "union", "union", "size"], "args": [[4], [0, 1], [2, 3], [1, 3], [0, 2], [3]], "expected": [null, true, true, true, false, 4]},
+  {"ops": ["UnionFind", "connected", "union", "size"], "args": [[1], [0, 0], [0, 0], [0]], "expected": [null, true, false, 1], "hidden": true},
+  {"ops": ["UnionFind", "connected", "union", "size", "union", "union", "size", "union", "connected", "union", "union", "size", "size", "union", "connected", "connected", "size", "size", "union", "union", "union", "size", "union", "union", "connected", "union", "connected", "size", "union", "connected", "size"], "args": [[12], [6, 5], [5, 3], [8], [6, 8], [10, 4], [9], [7, 10], [2, 7], [8, 1], [8, 0], [5], [10], [10, 4], [2, 0], [10, 0], [7], [6], [2, 10], [2, 6], [11, 3], [9], [5, 6], [5, 2], [10, 0], [2, 4], [8, 9], [10], [7, 3], [4, 2], [10]], "expected": [null, false, true, 1, true, true, 1, true, false, true, true, 2, 3, false, false, false, 3, 4, true, true, true, 1, true, false, true, false, false, 11, false, true, 11], "hidden": true},
+  {"ops": ["UnionFind", "connected", "connected", "size", "connected", "union", "union", "union", "connected", "connected", "size", "union", "union", "union", "union", "union", "union", "size", "union", "connected", "union", "union", "connected", "union", "size", "connected", "union", "size", "size", "size", "union"], "args": [[12], [11, 5], [11, 9], [1], [9, 8], [4, 6], [1, 8], [10, 0], [10, 7], [11, 8], [7], [7, 0], [8, 6], [9, 7], [10, 3], [6, 1], [11, 6], [7], [11, 7], [3, 9], [8, 1], [2, 2], [2, 7], [0, 3], [0], [2, 7], [5, 1], [6], [0], [3], [7, 8]], "expected": [null, false, false, 1, false, true, true, true, false, false, 1, true, true, true, true, false, true, 5, true, true, false, false, false, false, 10, false, true, 11, 11, 11, false], "hidden": true}
+ ]
+}

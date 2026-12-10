@@ -59,7 +59,7 @@ export async function run({ lang, problem, code, tests, onResult }) {
       w.worker.addEventListener('message', got);
       w.worker.addEventListener('error', crash);
       arm();
-      w.worker.postMessage({ mode: problem.mode, entry: problem.entry, code, cases: tests.map(({ expected, hidden, ...c }) => c) });
+      w.worker.postMessage({ mode: problem.mode, entry: problem.entry, code, cases: tests.map(({ expected, hidden, ...c }) => ({ ...c, banned: problem.banned })) });
     });
   } finally { if (job === mine) job = null; }
 }
