@@ -71,7 +71,7 @@ function home() {
         <input id="q" type="search" placeholder="Search algorithms" aria-label="Search algorithms" value="${esc(filter.q)}">
         <select data-f="level" aria-label="Level">${opt('', 'Any level', filter.level)}${['Easy', 'Medium', 'Hard'].map(v => opt(v, v, filter.level)).join('')}</select>
         <select data-f="topic" aria-label="Topic">${opt('', 'Any topic', filter.topic)}${topics.map(v => opt(v, v, filter.topic)).join('')}</select>
-        <select data-f="status" aria-label="Status">${opt('', 'Any status', filter.status)}${opt('new', 'Not started', filter.status)}${opt('attempted', 'Attempted', filter.status)}${opt('solved', 'Solved', filter.status)}</select>
+        <select data-f="status" aria-label="Status">${opt('', 'Show all', filter.status)}${opt('starred', '★ Starred', filter.status)}${opt('new', 'Not started', filter.status)}${opt('attempted', 'Attempted', filter.status)}${opt('solved', 'Solved', filter.status)}</select>
       </div>
       <ul class="list" id="list"></ul>
     </section>
@@ -112,9 +112,9 @@ function home() {
 function listing() {
   const q = filter.q.trim().toLowerCase();
   const rows = problems.filter(p => (!q || p.title.toLowerCase().includes(q)) && (!filter.level || p.level === filter.level)
-    && (!filter.topic || p.topics?.includes(filter.topic)) && (!filter.status || (store.status[p.id] || 'new') === filter.status));
+    && (!filter.topic || p.topics?.includes(filter.topic)) && (!filter.status || (filter.status === 'starred' ? p.starred : (store.status[p.id] || 'new') === filter.status)));
   const label = { solved: 'Solved', attempted: 'Attempted' };
-  $('#list').innerHTML = rows.map(p => `<li><a href="#/p/${p.id}"><span class="dot ${store.status[p.id] || ''}"></span><span class="num muted idx">${problems.indexOf(p) + 1}</span><span class="grow">${esc(p.title)}</span>
+  $('#list').innerHTML = rows.map(p => `<li><a href="#/p/${p.id}"><span class="dot ${store.status[p.id] || ''}"></span><span class="num muted idx">${problems.indexOf(p) + 1}</span><span class="grow">${esc(p.title)}${p.starred ? ' <span class="star" role="img" aria-label="Most important">★</span>' : ''}</span>
     <span class="muted hide-s">${esc((p.topics || []).join(', '))}</span><span class="muted">${label[store.status[p.id]] || ''}</span><span class="lvl">${p.level}</span></a></li>`).join('')
     || '<li class="empty">No problems match these filters.</li>';
 }

@@ -23,6 +23,6 @@ Then open http://localhost:8000.
 | `class` | Defines the class named in `entry` | `ops`, `args`, `expected` |
 | `stdin` | Reads input, prints output | `stdin`, `expected` |
 
-Optional fields: `hidden: true` on a test, `compare` (`exact`, `unordered`, `unordered-deep`, `float`, `topo`, `path`), `banned` (Python names the code may not use), `timeLimitMs`, `languages`.
+Optional fields: `starred: true` to mark a problem as most important, `hidden: true` on a test, `compare` (`exact`, `unordered`, `unordered-deep`, `float`, `topo`, `path`), `banned` (Python names the code may not use), `timeLimitMs`, `languages`.
 
 Timed sets are listed in `problems/assessments.json`. "Hidden" tests are hidden in the app only: anyone who can see this repository can read them.
